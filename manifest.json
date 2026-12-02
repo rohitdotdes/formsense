@@ -1,0 +1,10 @@
+{
+  "name": "FormSense — Your Fitness Coach",
+  "short_name": "FormSense",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "orientation": "portrait",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

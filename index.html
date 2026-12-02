@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#08080a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <title>FormSense — Beyond Touch AI Fitness &amp; Rehab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/desktop.css" />
+  <link rel="stylesheet" href="./assets/css/mobile.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    window.FORMSENSE_IMAGES = {
+      heroWelcome: './assets/images/hero-welcome.jpg',
+      heroHome: './assets/images/hero-home.jpg',
+      heroGym: './assets/images/hero-gym.jpg',
+      heroRehab: './assets/images/hero-rehab.jpg',
+      coachSquatBlue: './assets/images/coach-squat-blue.jpg',
+      coachSquatRed: './assets/images/coach-squat-red.jpg',
+      coachRehab: './assets/images/coach-rehab.jpg'
+    };
+  </script>
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/state.js"></script>
+  <script src="./assets/js/voice-audio.js"></script>
+  <script src="./assets/js/pose-engine.js"></script>
+  <script src="./assets/js/desktop-app.js"></script>
+  <script src="./assets/js/mobile-app.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      const root = document.getElementById('app');
+      const mq = window.matchMedia('(max-width: 768px)');
+      let activeView = null;
+
+      function applyBreakpoint(isMobile) {
+        const nextView = isMobile ? 'mobile' : 'desktop';
+        if (activeView === nextView) return;
+        activeView = nextView;
+        if (isMobile) {
+          window.FORMSENSE_DESKTOP.unmount();
+          window.FORMSENSE_MOBILE.mount(root, false);
+        } else {
+          window.FORMSENSE_MOBILE.unmount();
+          window.FORMSENSE_DESKTOP.mount(root);
+        }
+      }
+
+      applyBreakpoint(mq.matches);
+      if (mq.addEventListener) mq.addEventListener('change', (e) => applyBreakpoint(e.matches));
+      else mq.addListener((e) => applyBreakpoint(e.matches));
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
